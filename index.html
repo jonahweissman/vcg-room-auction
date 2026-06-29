@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roomwise VCG Auction</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Honest room allocation</p>
+          <h1 id="page-title">Roomwise VCG Auction</h1>
+          <p class="lede">
+            Enter each roommate’s value for each room. The app picks the assignment
+            that maximizes total reported value, then charges each person the harm
+            they impose on everyone else.
+          </p>
+        </div>
+        <div class="formula-card" aria-label="VCG payment formula">
+          <span>pᵢ =</span>
+          <strong>best others without i</strong>
+          <em>−</em>
+          <strong>others with i present</strong>
+        </div>
+      </section>
+
+      <section class="panel controls" aria-labelledby="setup-title">
+        <div>
+          <p class="section-kicker">Setup</p>
+          <h2 id="setup-title">People, rooms, rent</h2>
+        </div>
+        <div class="control-grid">
+          <label>
+            Roommates
+            <input id="count" type="number" min="2" max="8" step="1" value="4" />
+          </label>
+          <label>
+            Total rent
+            <span class="money-input">
+              <span>$</span>
+              <input id="rent" type="number" min="0" step="1" value="4800" />
+            </span>
+          </label>
+          <button id="resize" type="button">Rebuild table</button>
+          <button id="sample" type="button" class="secondary">Load sample</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="bids-title">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Bids</p>
+            <h2 id="bids-title">Reported room values</h2>
+          </div>
+          <p class="hint">Use monthly dollar values. Bigger means “I want this room more.”</p>
+        </div>
+        <div id="matrix" class="matrix-wrap"></div>
+      </section>
+
+      <section class="action-row">
+        <button id="calculate" type="button" class="primary">Run auction</button>
+        <p id="error" class="error" role="alert"></p>
+      </section>
+
+      <section id="results" class="results" aria-live="polite"></section>
+    </main>
+
+    <template id="results-template">
+      <section class="panel scoreboard" aria-labelledby="results-title">
+        <div>
+          <p class="section-kicker">Result</p>
+          <h2 id="results-title">Maximum-value assignment</h2>
+        </div>
+        <div class="total-value">
+          <span>Total reported value</span>
+          <strong data-total-value></strong>
+        </div>
+      </section>
+
+      <section class="cards" data-assignment></section>
+
+      <section class="panel" aria-labelledby="payments-title">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Payments</p>
+            <h2 id="payments-title">VCG + rent-balanced adjustment</h2>
+          </div>
+          <p class="hint">
+            Equal rent adjustment balances the budget, but can slightly weaken pure truthfulness.
+          </p>
+        </div>
+        <div class="derivations" data-derivations></div>
+        <div class="table-wrap">
+          <table class="payments-table">
+            <thead>
+              <tr>
+                <th>Roommate</th>
+                <th>Room</th>
+                <th>VCG payment</th>
+                <th>Equal adjustment</th>
+                <th>Final rent share</th>
+              </tr>
+            </thead>
+            <tbody data-payments></tbody>
+          </table>
+        </div>
+        <div class="summary-strip">
+          <span>VCG total: <strong data-vcg-total></strong></span>
+          <span>Rent target: <strong data-rent-target></strong></span>
+          <span>Adjustment per person: <strong data-adjustment></strong></span>
+        </div>
+      </section>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
